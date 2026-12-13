@@ -138,11 +138,13 @@ footer .cols{display:flex;gap:40px;flex-wrap:wrap}
     <div><b style="color:#fff">Conference</b><br><a href="#/program">Program</a><br><a href="#/committee">Committees</a><br><a href="#/review">Review Process</a><br><a href="#/venue">Online Participation</a><br><a href="#/faq">FAQ</a></div>
     <div><b style="color:#fff">Contact</b><br><span class="mono">pc-chairs@aisas2027.example.org</span><br><span class="mono">general@aisas2027.example.org</span><br><a href="#/chairs">Chairs' console (demo)</a><br><a href="#/mine">My submissions</a></div>
   </div>
-  <div class="wrap fine">AISAS 2027 is a fictional conference. The organization, and every person and institution named on this site, do not exist. No real call for papers is being made.</div>
+  <div class="wrap fine" id="fictionNote">AISAS 2027 is a fictional conference. The organization, and every person and institution named on this site, do not exist. No real call for papers is being made.</div>
 </footer>
 
 <script>
 /* ======================= CONFIG ======================= */
+// Temporarily hidden. Set to true to show the "fictional conference" notices again.
+const SHOW_FICTION_NOTICE=false;
 // Dates are tentative placeholders. Deadlines: AoE (UTC-12). Conference: UTC.
 const CONF = {
   short:"AISAS 2027",
@@ -164,8 +166,9 @@ const CONF = {
     {id:"T4",name:"System, Software & Supply-Chain Security of AI-enabled Systems",desc:"ML pipelines and model supply chains, sandboxing and runtime integrity, memory safety, and security of embedded, cyber-physical and robotic systems that use AI.",tags:["supply-chain","runtime","cps","embedded"]},
     {id:"T5",name:"Safety Assurance & Engineering",desc:"Hazard analysis (e.g., STAMP/STPA), safety cases, verification and validation, runtime assurance, and standards for AI-enabled safety-critical systems.",tags:["stpa","assurance","verification","standards","safety-critical"]},
     {id:"T6",name:"Evaluation, Benchmarks & Red Teaming",desc:"Dangerous-capability evaluation, red-teaming methodology, monitoring and guardrails, benchmarks, datasets, and replication studies.",tags:["eval","benchmark","redteam","monitoring","alignment"]},
-    {id:"T7",name:"Mechanism & Market Design",desc:"Incentives and equilibria in AI safety and security: vulnerability-disclosure and bug-bounty design, security economics, auctions and markets for audits, liability and insurance, strategic attackers and defenders.",tags:["mechanism","incentives","economics","game","auction"]},
-    {id:"T8",name:"Governance, Human Factors & Society",desc:"Regulation and standards, incident reporting, auditing, usable security for AI, human–AI interaction risks, AI-enabled fraud and social engineering.",tags:["policy","audit","human","incident"]}
+    {id:"T7",name:"Trustworthy AI Architectures & Decision Intelligence",desc:"New AI architectures designed for safety and security — agentic, neuro-symbolic and hybrid systems, world models, runtime monitors and guardrails by construction — and decision intelligence: decision-making under uncertainty, human–AI decision loops, and verifiable decision support.",tags:["architecture","decision","neurosymbolic","uncertainty"]},
+    {id:"T8",name:"AI for Natural Disasters: Risk Assessment & Search and Rescue",desc:"Risk assessment and analysis for disaster prevention and response: hazard, exposure and vulnerability modeling, early warning, search and rescue (SAR) with robots and UAVs, and the safety and security of the AI systems that support them.",tags:["disaster","sar","risk","uav"]},
+    {id:"T9",name:"Philosophy, Ethics & Governance of AI",desc:"Philosophical and ethical foundations — agency, responsibility, trust and values — and how they can be built into architectures (ethical-by-design); regulation and standards, incident reporting, auditing, human–AI interaction, and societal risk.",tags:["ethics","philosophy","policy","audit","human","incident"]}
   ]
 };
 // Fictional reviewer pool for the demo (IDs and affiliations only).
@@ -182,10 +185,13 @@ const POOL = [
  {id:"R10",aff:"Lab Iota",tags:["redteam","agents","vuln"]},
  {id:"R11",aff:"Univ. Kappa",tags:["privacy","dp","federated"]},
  {id:"R12",aff:"Inst. Gamma",tags:["standards","cps","embedded"]},
- {id:"R13",aff:"Univ. Lambda",tags:["mechanism","incentives","economics"]},
- {id:"R14",aff:"Inst. Mu",tags:["game","auction","economics","incentives"]},
+ {id:"R13",aff:"Univ. Lambda",tags:["eval","benchmark","alignment"]},
+ {id:"R14",aff:"Inst. Mu",tags:["policy","audit","incident"]},
  {id:"R15",aff:"Univ. Nu",tags:["privacy","human","policy"]},
- {id:"R16",aff:"Lab Xi",tags:["cps","embedded","runtime","supply-chain"]}
+ {id:"R16",aff:"Lab Xi",tags:["cps","embedded","runtime","supply-chain"]},
+ {id:"R17",aff:"Univ. Omicron",tags:["architecture","decision","neurosymbolic","uncertainty"]},
+ {id:"R18",aff:"Inst. Pi",tags:["disaster","sar","risk","uav","cps"]},
+ {id:"R19",aff:"Univ. Rho",tags:["ethics","philosophy","policy","human"]}
 ];
 const CRITERIA=[["orig","Originality"],["sound","Technical soundness"],["sig","Significance to AI safety/security"],["clar","Clarity & reproducibility"]];
 
@@ -205,7 +211,8 @@ const AREA=[
  ["Priyanka Venkatraghavan-Holt","Silverfen University","India"],
  ["Joaquim Ferrandiz-Okoro","Lumen Technical Institute","Spain"],
  ["Ingrid Solheimsvik-Rao","Fjellmark Research Lab","Sweden"],
- ["Dmitri Pavlenko-Wray","Tarn Valley University","Canada"],
+ ["Lucinda Aberforth-Nakano","Eastmoor University","Ireland"],
+ ["Tobias Reinholt-Ndlovu","Harrowgate Institute of Technology","Austria"],
  ["Amara Castellanos-Eng","Hollin Cross University","Mexico"]
 ];
 const FIRST=["Aurelio","Beatrix","Caoimhe","Dariusz","Eleni","Fenwick","Gudrun","Hartmut","Ilse","Jovan","Katarzyna","Leopold","Mireille","Nikolai","Oksana","Percival","Quillon","Rosalind","Soren","Thaddeus","Ulrika","Valdemar","Wilhelmina","Xander"];
@@ -246,6 +253,7 @@ function route(){
 addEventListener("hashchange",route);
 
 /* ======================= HOME ======================= */
+if(!SHOW_FICTION_NOTICE){const n=document.getElementById("fictionNote");if(n)n.remove();}
 function home(el){
   const next=CONF.dates.find(d=>new Date(d.iso)>new Date())||dconf();
   el.innerHTML=`
@@ -253,7 +261,7 @@ function home(el){
    <div class="wrap">
     <div class="eyebrow">1st edition · February 1–2, 2027 · Online</div>
     <h1>The International Conference on AI Safety and Security</h1>
-    <p class="lead">An international forum on the safety and security of AI-enabled systems — from models and agents to the systems, incentives and institutions around them.</p>
+    <p class="lead">An international forum on the safety and security of AI-enabled systems — from models and agents to the systems and societies around them.</p>
     <div class="facts">
       <div><b>Next deadline</b>${esc(next.label)} · ${fmt(next.iso,next.tz||"Etc/GMT+12")}${next.tz?" (UTC)":" (AoE)"}</div>
       <div><b>Format</b>Online · live sessions with recordings</div>
@@ -264,7 +272,10 @@ function home(el){
    </div>
   </div>
   <section class="blk"><div class="wrap">
-    <h2>Tracks</h2><p class="sub">Eight tracks. Authors select a primary track; chairs may move a paper to a better-fitting one.</p>
+   <p style="font-size:1.12rem;max-width:860px;line-height:1.65">AI is entering the systems that protect and sustain human life. AISAS asks how to make those systems safe against failure and robust against attack, and how to ground them in respect for the dignity of human life.</p>
+  </div></section>
+  <section class="blk"><div class="wrap">
+    <h2>Tracks</h2><p class="sub">Nine tracks. Authors select a primary track; chairs may move a paper to a better-fitting one.</p>
     <div class="grid g3">${CONF.tracks.map(t=>`<div class="card"><h4>${esc(t.name)}</h4><p>${esc(t.desc)}</p></div>`).join("")}</div>
   </div></section>
   <section class="blk alt"><div class="wrap">
@@ -323,7 +334,12 @@ function datesTable(){
 function dates(el){page(el,"Important Dates","Deadlines are 23:59 Anywhere on Earth (UTC−12). Tentative until the official call is released.",datesTable()+`<div class="notice">No deadline extensions are planned. Abstract registration is mandatory: a paper without a registered abstract will not be reviewed.</div>`)}
 function cfp(el){
   page(el,"Call for Papers","AISAS 2027 solicits original research on the safety and security of AI-enabled systems.",`
-  <p>AISAS brings together researchers who study how AI-enabled systems fail, how they are attacked, how they can be assured, and how incentives and institutions shape both. We welcome empirical, theoretical, systems, human-factors, economic and policy-analysis papers. Position papers are welcome when they make a testable, well-argued claim.</p>
+  <h3 style="margin-top:0">Background and Motivation</h3>
+  <p>Artificial intelligence is no longer confined to the laboratory. Generative models write text and code, agents act on behalf of their users, and learned components now run inside vehicles, robots and the infrastructure that people rely on in emergencies. Recognition of AI research by the 2024 Nobel Prizes in Physics and Chemistry shows how far the technology has spread. The same capabilities also lower the cost of fraud, phishing and ransomware. As AI is built into the systems people depend on, harm can come not only from misuse but from the failures of AI itself, and it can reach lives and property.</p>
+  <p>Two concerns are involved. <b>Safety</b> concerns harm caused by faults, errors and unexpected behavior. <b>Security</b> concerns harm caused by malicious attack. In practice the two cannot be separated: an attacker can provoke unsafe behavior, and a design flaw can become a vulnerability. Yet they have largely been studied in separate communities. AISAS brings them together under one review standard.</p>
+  <p>Technical measures alone are not enough. What we call safe, and what lets people feel secure, depends on what we are trying to protect. AISAS takes the <b>dignity of human life</b> as its starting point: AI systems should be designed, evaluated and governed so as to protect people's lives, property and trust, above all when people are most at risk, as in natural disasters. For this reason the program pairs its technical tracks with work on risk assessment for disaster response and with work on the philosophical and ethical foundations of AI architectures.</p>
+  <h3>Scope</h3>
+  <p>AISAS brings together researchers who study how AI-enabled systems fail, how they are attacked, how they can be assured, and how they should be governed. We welcome empirical, theoretical, systems, human-factors, economic and policy-analysis papers. Position papers are welcome when they make a testable, well-argued claim.</p>
   <h3>Tracks</h3>
   ${CONF.tracks.map(t=>`<div class="card" style="margin:10px 0"><h4>${t.id} · ${esc(t.name)}</h4><p>${esc(t.desc)}</p></div>`).join("")}
   <h3>Paper types</h3>
@@ -337,6 +353,7 @@ function cfp(el){
    <li><b>Anonymity:</b> submissions must be double-blind. See <a href="#/policies">Policies</a>.</li>
    <li><b>Originality:</b> no substantially overlapping work may be under review elsewhere or already published in an archival venue.</li>
    <li><b>Ethics:</b> work involving vulnerabilities, dangerous capabilities or human subjects must include an ethics and disclosure statement.</li>
+   <li><b>Publication:</b> accepted papers are published open access in a public archive with a DOI. Authors retain copyright. See <a href="#/policies">Policies</a>.</li>
    <li><b>Awards:</b> Best Paper Award and Young Researcher Award (students and early-career authors presenting their own work).</li>
   </ul>
   <p><a class="btn d" href="#/submit">Go to submission</a></p>`);
@@ -344,11 +361,11 @@ function cfp(el){
 function committee(el){
   const card=(r,n,a,c)=>`<div class="slot f"><b>${esc(n)}</b>${r?`<span>${esc(r)}</span>`:""}<span>${esc(a)}, ${esc(c)}</span></div>`;
   page(el,"Committees","Organizing team, area chairs and program committee.",`
-   <p class="meta" style="margin:0 0 18px">All names and institutions listed here are fictitious; any resemblance to real persons or organizations is coincidental.</p>
+   ${SHOW_FICTION_NOTICE?`<p class="meta" style="margin:0 0 18px">All names and institutions listed here are fictitious; any resemblance to real persons or organizations is coincidental.</p>`:""}
    <h3>Organizing Committee</h3><div class="pc">${CHAIRS.map(([r,n,a,c])=>card(r,n,a,c)).join("")}</div>
    <h3>Area Chairs</h3><div class="pc">${AREA.map(([n,a,c],i)=>card("Area Chair · "+CONF.tracks[i].name,n,a,c)).join("")}</div>
    <h3>Program Committee</h3><div class="pc">${PCM.map(([n,a,c])=>card("",n,a,c)).join("")}</div>
-   <p class="meta" style="margin-top:14px">Targets for a real edition: ≥ 30 PC members from ≥ 8 countries across ≥ 4 regions, with both safety and security expertise. Interested in serving? Write to <span class="mono">pc-chairs@aisas2027.example.org</span>.</p>`);
+   <p class="meta" style="margin-top:14px">Interested in serving on the program committee? Write to <span class="mono">pc-chairs@aisas2027.example.org</span>.</p>`);
 }
 function program(el){
   const row=(t,j,x,c="")=>`<tr class="${c}"><td>${t} UTC<br><span class="meta">${j} JST</span></td><td>${x}</td></tr>`;
@@ -361,17 +378,20 @@ function program(el){
     ${row("06:15","15:15","Session 1 — Security of AI Models &amp; Agents (T1)")}
     ${row("07:15","16:15","Break","b")}
     ${row("07:30","16:30","Session 2 — Safety Assurance &amp; Engineering (T5)")}
-    ${row("08:30","17:30","Session 3 — System, Software &amp; Supply-Chain Security (T4)")}
-    ${row("09:30","18:30","Lightning talks and virtual poster rooms (short papers)")}
+    ${row("08:30","17:30","Session 3 — Trustworthy AI Architectures &amp; Decision Intelligence (T7)")}
+    ${row("09:30","18:30","Session 4 — Philosophy, Ethics &amp; Governance of AI (T9)")}
+    ${row("10:30","19:30","Break","b")}
+    ${row("10:45","19:45","Lightning talks and virtual poster rooms (short papers)")}
    </table>
    <h3>Day 2 · Tuesday, February 2, 2027</h3>
    <table class="t prog">
-    ${row("05:00","14:00","Session 4 — Evaluation, Benchmarks &amp; Red Teaming (T6)")}
-    ${row("06:00","15:00","Session 5 — Mechanism &amp; Market Design (T7)")}
+    ${row("05:00","14:00","Session 5 — System, Software &amp; Supply-Chain Security (T4)")}
+    ${row("06:00","15:00","Session 6 — AI for Natural Disasters: Risk Assessment &amp; Search and Rescue (T8)")}
     ${row("07:00","16:00","Break","b")}
-    ${row("07:15","16:15","<b>Panel</b> — Who pays when AI fails? Incentives, liability and markets for safety","k")}
-    ${row("08:15","17:15","Session 6 — Privacy (T2), AI for Security (T3)")}
-    ${row("09:30","18:30","Session 7 — Governance, Human Factors &amp; Society (T8)")}
+    ${row("07:15","16:15","<b>Panel</b> — Building AI that protects human life and dignity","k")}
+    ${row("08:15","17:15","Session 7 — Evaluation, Benchmarks &amp; Red Teaming (T6)")}
+    ${row("09:15","18:15","Session 8 — Privacy (T2) and AI for Security (T3)")}
+    ${row("10:15","19:15","Break","b")}
     ${row("10:30","19:30","<b>Keynote 2</b> — speaker to be announced","k")}
     ${row("11:30","20:30","Awards and closing")}
    </table>
@@ -401,6 +421,7 @@ function policies(el){
   <h3>Conflicts of interest</h3><p>Authors list conflicted institutions at submission. Chairs do not handle papers from their own institution. Chairs' own submissions are handled by an independent chair and are not visible to them.</p>
   <h3>Use of generative AI</h3><p>Authors are responsible for every statement in the paper. Use of LLMs for writing assistance need not be declared; use as a method, or to generate data, code, analysis or results, must be disclosed. Reviewers must not upload submissions to third-party AI services, since this would breach confidentiality.</p>
   <h3>Responsible disclosure &amp; dual use</h3><p>Papers that report vulnerabilities must describe disclosure to affected parties and must not include exploit details beyond what is needed to reproduce the claim. Papers on dangerous capabilities must include a harm–benefit statement. The PC may request revisions or reject on ethics grounds.</p>
+  <h3>Publication and copyright</h3><p>Accepted papers are published open access in a public archive (for example Zenodo or arXiv) with a persistent identifier, under a Creative Commons Attribution (CC BY 4.0) license. Authors retain copyright and may publish extended versions elsewhere. Papers are made public only after acceptance, in the camera-ready version, so that double-blind review is not compromised. The proceedings are a public archive, not a commercial publication, and carry no ISBN.</p>
   <h3>Presentation</h3><p>At least one author of each accepted paper must register and present live (or, in exceptional cases, by arrangement, pre-recorded with live Q&amp;A).</p>
   <h3>Research integrity</h3><p>Plagiarism, data fabrication, collusion in review and review-for-hire are grounds for rejection and notification of the authors' institutions.</p>
   <h3>Code of conduct</h3><p>All participants are expected to be respectful and inclusive. Reports go to the conduct officers; contact details will be listed on this page.</p>`);
@@ -416,15 +437,17 @@ function venue(el){
    <tr><td>Registration</td><td>Opens after notification. At least one author per accepted paper must register and present.</td></tr>
    <tr><td>Fees</td><td>To be announced; published in full before registration opens, with a student rate and fee waivers. Fees fund the platform and proceedings only.</td></tr>
    <tr><td>Recordings</td><td>Available to registrants for 30 days after the event.</td></tr>
-   <tr><td>Proceedings</td><td>IEEE conference format. Publisher and indexing arrangements will be confirmed before the call is made official. Papers will receive DOIs.</td></tr>
+   <tr><td>Proceedings</td><td>Open-access archive with DOIs; authors retain copyright (CC BY 4.0). Papers follow the IEEE conference format.</td></tr>
   </table>
   <div class="notice">This site makes no claim about rankings or indexing. Any such status will be stated only once it has actually been granted.</div>`);
 }
 function faq(el){
   const Q=[
+   ["Where are accepted papers published?","In a public open-access archive with a DOI, in their camera-ready form. The archive is not a commercial publisher, so there is no ISBN. Authors keep copyright."],
    ["Is AISAS ranked or indexed?","Not at this stage. It is a new conference; we will state ranking and indexing status only once granted."],
    ["Why only 5 and 2 pages?","The paper types follow a short-paper format: a 5-page regular paper presented as a talk and a 2-page short paper presented as a poster. Authors of larger studies are encouraged to submit the core contribution as a regular paper and link a full version."],
    ["Is the conference really online-only?","Yes. All sessions run live online, with recordings for registrants. Time slots favor Asia-Pacific and European daytimes."],
+   ["May I publish an extended version elsewhere?","Yes. Authors retain copyright, and the archived version is non-exclusive. Cite the AISAS paper in the extended version."],
    ["Can I submit a paper that is on arXiv?","Yes, provided you do not draw reviewers' attention to it. Do not update the preprint with the paper's identity during review."],
    ["Are workshop papers or extended abstracts considered prior publication?","Non-archival workshop papers are fine. Archival publications with substantial overlap are not."],
    ["Can I change the author list after submission?","Not after the paper deadline, except in the camera-ready version with chair approval."],
@@ -605,7 +628,7 @@ function chairs(el){
     const dd2=store.load();
     const S=[["Prompt-Injection Resistance of Tool-Using LLM Agents: A Measurement Study","T1","regular",["prompt injection","agents","evaluation"],[["Author One","Univ. Alpha"],["Author Two","Lab Delta"]]],
              ["Applying STPA-Style Hazard Analysis to Retrieval-Augmented Assistants","T5","regular",["stpa","assurance","safety-critical"],[["Author Three","Inst. Gamma"]]],
-             ["Incentive-Compatible Disclosure Markets for AI Vulnerabilities","T7","short",["mechanism","incentives","economics"],[["Author Four","Univ. Theta"],["Author Five","Univ. Zeta"]]]];
+             ["Risk Analysis of UAV-Based Search and Rescue Under Degraded Communication","T8","short",["sar","risk","uav"],[["Author Four","Univ. Theta"],["Author Five","Univ. Zeta"]]]];
     S.forEach(([t,tr,ty,kw,au])=>{dd2.subs.push({id:"AISAS27-"+String(dd2.subs.length+1).padStart(4,"0"),title:t,abstract:"Sample abstract for demonstration purposes only. ".repeat(6),keywords:kw,track:tr,type:ty,pages:0,authors:au.map(([n,a],i)=>({name:n,aff:a,email:`a${i}@example.org`})),coi:[],file:{name:"sample.pdf",size:1},created:new Date().toISOString(),status:"Submitted",assigned:[],reviews:{},decision:null})});
     store.save(dd2);chairs(el);
   };
